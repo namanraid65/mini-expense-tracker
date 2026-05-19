@@ -167,39 +167,6 @@ This inserts sample income and expense records for quickly testing charts, filte
 | --- | --- | --- |
 | `VITE_API_URL` | `http://localhost:5000/api/transactions` | Base URL used by the React app for transaction API calls. |
 
-## API Endpoints
-
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| `GET` | `/api/transactions` | Get transactions with pagination, search, and filters. |
-| `POST` | `/api/transactions` | Create a new transaction. |
-| `GET` | `/api/transactions/:id` | Get a single transaction. |
-| `PUT` | `/api/transactions/:id` | Update a transaction. |
-| `DELETE` | `/api/transactions/:id` | Delete a transaction. |
-| `GET` | `/api/transactions/summary/stats` | Get summary totals and chart data. |
-
-Supported query parameters for `GET /api/transactions`:
-
-- `page`
-- `limit`
-- `search`
-- `type`
-- `category`
-
-## Database Schema
-
-The app stores transactions in MongoDB using a Mongoose model.
-
-| Field | Type | Required | Notes |
-| --- | --- | --- | --- |
-| `title` | String | Yes | Transaction title. |
-| `amount` | Number | Yes | Must be greater than 0. |
-| `type` | String | Yes | Either `income` or `expense`. |
-| `category` | String | Yes | Category selected from the app. |
-| `description` | String | No | Optional transaction details. |
-| `date` | Date | Yes | Transaction date. |
-| `createdAt` | Date | Auto | Added by Mongoose timestamps. |
-| `updatedAt` | Date | Auto | Added by Mongoose timestamps. |
 
 ## How AI Was Used
 
