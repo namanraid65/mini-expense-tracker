@@ -1,0 +1,16 @@
+const express = require('express');
+const router = express.Router();
+const {
+  getTransactions,
+  getTransactionById,
+  createTransaction,
+  updateTransaction,
+  deleteTransaction,
+  getTransactionStats
+} = require('../controllers/transactionController');
+
+router.route('/summary/stats').get(getTransactionStats);
+router.route('/').get(getTransactions).post(createTransaction);
+router.route('/:id').get(getTransactionById).put(updateTransaction).delete(deleteTransaction);
+
+module.exports = router;
