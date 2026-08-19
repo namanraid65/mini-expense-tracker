@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/transactions';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5002/api/transactions';
 
 export const getTransactions = async (filters = {}, page = 1, limit = 10) => {
   try {

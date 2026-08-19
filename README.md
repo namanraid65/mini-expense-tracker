@@ -82,6 +82,20 @@ mini-expense-tracker/
 
 ## Setup Steps
 
+### Run Both Apps Together
+
+From the project root, install the root helper once:
+
+```bash
+npm install
+```
+
+Then start the backend and frontend with one command:
+
+```bash
+npm run dev
+```
+
 ### 1. Clone the Repository
 
 ```bash
@@ -99,7 +113,7 @@ npm install
 Create a `server/.env` file using `server/.env.example` as reference.
 
 ```bash
-PORT=5000
+PORT=5002
 MONGO_URI=your_mongodb_atlas_connection_string
 ```
 
@@ -112,7 +126,7 @@ npm run dev
 The server runs on:
 
 ```text
-http://localhost:5000
+http://localhost:5002
 ```
 
 ### 3. Install Client Dependencies
@@ -127,7 +141,7 @@ npm install
 Create a `client/.env` file using `client/.env.example` as reference.
 
 ```bash
-VITE_API_URL=http://localhost:5000/api/transactions
+VITE_API_URL=http://localhost:5002/api/transactions
 ```
 
 Start the frontend:
@@ -158,15 +172,48 @@ This inserts sample income and expense records for quickly testing charts, filte
 
 | Variable | Example | Description |
 | --- | --- | --- |
-| `PORT` | `5000` | Port used by the Express server. |
+| `PORT` | `5002` | Port used by the Express server. |
 | `MONGO_URI` | `mongodb+srv://...` | MongoDB Atlas or local MongoDB connection string. |
 
 ### Client
 
 | Variable | Example | Description |
 | --- | --- | --- |
-| `VITE_API_URL` | `http://localhost:5000/api/transactions` | Base URL used by the React app for transaction API calls. |
+| `VITE_API_URL` | `http://localhost:5002/api/transactions` | Base URL used by the React app for transaction API calls. |
 
+## API Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/api/transactions` | Get transactions with pagination, search, and filters. |
+| `POST` | `/api/transactions` | Create a new transaction. |
+| `GET` | `/api/transactions/:id` | Get a single transaction. |
+| `PUT` | `/api/transactions/:id` | Update a transaction. |
+| `DELETE` | `/api/transactions/:id` | Delete a transaction. |
+| `GET` | `/api/transactions/summary/stats` | Get summary totals and chart data. |
+
+Supported query parameters for `GET /api/transactions`:
+
+- `page`
+- `limit`
+- `search`
+- `type`
+- `category`
+
+## Database Schema
+
+The app stores transactions in MongoDB using a Mongoose model.
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `title` | String | Yes | Transaction title. |
+| `amount` | Number | Yes | Must be greater than 0. |
+| `type` | String | Yes | Either `income` or `expense`. |
+| `category` | String | Yes | Category selected from the app. |
+| `description` | String | No | Optional transaction details. |
+| `date` | Date | Yes | Transaction date. |
+| `createdAt` | Date | Auto | Added by Mongoose timestamps. |
+| `updatedAt` | Date | Auto | Added by Mongoose timestamps. |
 
 ## How AI Was Used
 
